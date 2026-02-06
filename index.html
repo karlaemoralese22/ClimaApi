@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <!-- Metadatos del documento -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aplicación web para consultar el clima de ciudades alrededor del mundo" />
+    <meta name="author" content="Karla Morales" />
+    <title>Weather API - Aplicación de Clima</title>
+    
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================
+         NAVEGACIÓN PRINCIPAL
+         ============================================ -->
+    <!-- Barra de navegación fija con diseño rosa pastel -->
+    <nav class="nav">
+      <div>
+        <!-- Logo de la aplicación -->
+        <h1 class="logo">WEATHER API</h1>
+      </div>
+
+      <div>
+        <!-- Menú de navegación con enlaces a secciones -->
+        <ul class="ancords">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#cartas">Ciudades</a></li>
+          <li><a href="#footer">Caliente</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============================================
+         BANNER PRINCIPAL / SECCIÓN DE BÚSQUEDA
+         ============================================ -->
+    <!-- Sección principal con imagen de fondo y formulario de búsqueda -->
+    <section class="slide" id="inicio">
+      <!-- Overlay con efecto blur y gradiente rosa pastel -->
+      <div class="overlay"></div>
+
+      <!-- Contenedor del contenido principal -->
+      <div class="content">
+        <!-- Título de bienvenida -->
+        <h1>¡Hola, eres nuevo por aquí! Busca tu ciudad</h1>
+
+        <!-- Campo de entrada para buscar ciudad -->
+        <div>
+          <input 
+            type="text" 
+            placeholder="Ejemplo: Hermosillo" 
+            id="cityInput"
+            aria-label="Campo para ingresar el nombre de la ciudad"
+          />
+        </div>
+        
+        <!-- Botón para buscar el clima -->
+        <div>
+          <button id="getWeather" aria-label="Buscar clima de la ciudad">Buscar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN DE CIUDADES
+         ============================================ -->
+    <!-- Separador visual con título y botón para agregar ciudades -->
+    <div class="cities-separation" id="cartas">
+      <h2>Ciudades Relevantes</h2>
+      <!-- Botón que abre el modal para agregar nueva ciudad -->
+      <button id="abrirModal">Agregar Ciudad</button>
+    </div>
+
+    <!-- Contenedor principal para las tarjetas de clima -->
+    <!-- Las tarjetas se generan dinámicamente mediante JavaScript -->
+    <div class="cities-container">
+      <section id="citiesContainer" class="city-cards" aria-label="Tarjetas de clima de ciudades"></section>
+    </div>
+
+    <!-- ============================================
+         BANNER DE CIUDAD MÁS CALIENTE
+         ============================================ -->
+    <!-- Banner que muestra automáticamente la ciudad con mayor temperatura -->
+    <div class="hottest-city-banner">
+      <div class="hottest-city-content">
+        <h2>Ciudad más caliente</h2>
+        <!-- Estos elementos se llenan dinámicamente con JavaScript -->
+        <p id="hottestCityName" aria-label="Nombre de la ciudad más caliente"></p>
+        <p id="hottestCityTemp" aria-label="Temperatura de la ciudad más caliente"></p>
+        <img id="hottestCityIcon" alt="Icono del clima" aria-label="Ícono del clima de la ciudad más caliente" />
+      </div>
+    </div>
+
+    <!-- ============================================
+         MODAL PARA AGREGAR CIUDAD
+         ============================================ -->
+    <!-- Modal que se muestra al hacer clic en "Agregar Ciudad" -->
+    <div id="addCityModal" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-content">
+        <!-- Botón para cerrar el modal -->
+        <span class="close" id="closeModal" aria-label="Cerrar modal">&times;</span>
+        <h2 id="modal-title">Añadir Ciudad</h2>
+        
+        <!-- Campo de entrada para el nombre de la nueva ciudad -->
+        <input
+          type="text"
+          id="newCityInput"
+          placeholder="Nombre de la ciudad"
+          aria-label="Campo para ingresar el nombre de la nueva ciudad"
+        />
+        
+        <!-- Botón para confirmar y agregar la ciudad -->
+        <button id="submitCity">Agregar ciudad</button>
+      </div>
+    </div>
+
+    <!-- ============================================
+         MODAL DE CONFIRMACIÓN DE ELIMINACIÓN
+         ============================================ -->
+    <!-- Modal para confirmar la eliminación de una ciudad -->
+    <!-- Nota: Este modal está preparado pero actualmente no se utiliza -->
+    <!-- La eliminación se realiza directamente desde las tarjetas -->
+    <div id="confirmDeleteModal" class="modal" role="dialog" aria-labelledby="confirm-title" aria-hidden="true">
+      <div class="modal-content">
+        <!-- Botón para cerrar el modal -->
+        <span class="close" id="closeConfirmModal" aria-label="Cerrar modal de confirmación">&times;</span>
+        <h2 id="confirm-title">Confirmar Eliminación</h2>
+        <p>¿Estás seguro de que deseas eliminar esta ciudad?</p>
+        
+        <!-- Botones de acción -->
+        <button id="confirmDeleteBtn">Sí, Eliminar</button>
+        <button id="cancelDeleteBtn">No, Cancelar</button>
+      </div>
+    </div>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <!-- Pie de página con información del autor -->
+    <footer id="footer">
+      <p>&copy; 2025 Karla Morales. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <!-- Script principal con toda la lógica de la aplicación -->
+    <script src="./js/script.js"></script>
+  </body>
+</html>
